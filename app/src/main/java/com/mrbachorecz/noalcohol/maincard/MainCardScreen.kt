@@ -41,6 +41,7 @@ import com.mrbachorecz.noalcohol.healthimpact.healthImpactForDays
 import com.mrbachorecz.noalcohol.medals.BestMedalsDialog
 import com.mrbachorecz.noalcohol.medals.MEDALS
 import com.mrbachorecz.noalcohol.medals.MedalIcon
+import com.mrbachorecz.noalcohol.medals.daysEligibleForMedal
 import getQuoteForDay
 import java.util.Calendar
 import kotlin.math.roundToInt
@@ -226,10 +227,11 @@ fun MainCardScreen(
                         ) {
                             val sortedMedals =
                                 MEDALS.toList().sortedBy { (days, _) -> days }
+                            val medalDays = daysEligibleForMedal(numberOfDays)
                             val confirmedMedalInfo =
                                 sortedMedals.lastOrNull { maxMedal >= it.first }?.first
                             val currentMedalInfo =
-                                sortedMedals.lastOrNull { numberOfDays >= it.first }?.first
+                                sortedMedals.lastOrNull { medalDays >= it.first }?.first
                             val actionNeeded =
                                 currentMedalInfo != null && (confirmedMedalInfo == null || currentMedalInfo > confirmedMedalInfo)
                             val redColor = Color(0xFFC62828)
@@ -251,7 +253,7 @@ fun MainCardScreen(
                                         style = MaterialTheme.typography.titleMedium
                                     )
                                     val currentOrMaxMedal =
-                                        if (maxMedal > numberOfDays) maxMedal else numberOfDays
+                                        if (maxMedal > medalDays) maxMedal else medalDays
                                     val currentOrMaxMedalInfo =
                                         sortedMedals.lastOrNull { currentOrMaxMedal >= it.first }?.second
                                     if (currentOrMaxMedalInfo != null) {

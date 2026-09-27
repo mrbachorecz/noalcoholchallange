@@ -12,7 +12,7 @@ class MedalsActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         val storedDate = readLastDrinkingDate(this)
-        val numberOfDays = calculateDaysPassed(storedDate)
+        val numberOfDays = daysEligibleForMedal(calculateDaysPassed(storedDate))
         setContent {
             UITheme {
                 MedalsScreen(

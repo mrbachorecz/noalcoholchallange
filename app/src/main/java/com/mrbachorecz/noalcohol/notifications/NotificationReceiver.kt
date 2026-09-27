@@ -9,6 +9,7 @@ import android.content.Intent
 import androidx.core.app.NotificationCompat
 import com.mrbachorecz.noalcohol.InitActivity
 import com.mrbachorecz.noalcohol.R
+import com.mrbachorecz.noalcohol.shared.DaysCalculator
 import com.mrbachorecz.noalcohol.shared.DaysCalculator.calculateDaysPassedMessage
 import com.mrbachorecz.noalcohol.storage.readLastDrinkingDate
 import com.mrbachorecz.noalcohol.storage.readNotificationAllowed
@@ -32,6 +33,15 @@ class NotificationReceiver : BroadcastReceiver() {
         notificationManager.createNotificationChannel(channel)
 
         val storedDate = readLastDrinkingDate(context)
+        val daysPassedCount = DaysCalculator.calculateDaysPassed(storedDate)
+        if (daysPassedCount == 0) {
+            NotificationScheduler.scheduleDailyNotification(
+                context,
+                readNotificationHours(context),
+                readNotificationMinutes(context)
+            )
+            return
+        }
         val daysPassed = calculateDaysPassedMessage(storedDate)
 
         val launchIntent = Intent(context, InitActivity::class.java).apply {

@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.mrbachorecz.noalcohol.theme.ThemeManager
 import hexagonShape
+import java.time.LocalTime
 
 val Gold = Color(0xFFFFD700)
 val Silver = Color(0xFFC0C0C0)
@@ -40,6 +41,12 @@ val MEDALS: Map<Int, MedalInfo> = mapOf(
     365 to MedalInfo(Platinum, "1 year", "platinum"),
     1000 to MedalInfo(Diamond, "1000 days", "diamond"),
 )
+
+/** Calendar day count only counts toward a new medal after 17:00 local time. */
+fun daysEligibleForMedal(numberOfDays: Int, now: LocalTime = LocalTime.now()): Int {
+    if (now.hour >= 17) return numberOfDays
+    return (numberOfDays - 1).coerceAtLeast(0)
+}
 
 data class MedalInfo(
     val color: Color,

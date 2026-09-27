@@ -38,10 +38,11 @@ fun BestMedalsDialog(
     onDismiss: () -> Unit
 ) {
     val sortedMedals = remember { MEDALS.toList().sortedBy { (days, _) -> days } }
+    val medalDays = daysEligibleForMedal(numberOfDays)
     val confirmedMedalDays =
         sortedMedals.lastOrNull { bestMedal >= it.first }?.first
     val currentMedalDays =
-        sortedMedals.lastOrNull { numberOfDays >= it.first }?.first
+        sortedMedals.lastOrNull { medalDays >= it.first }?.first
     val actionNeeded =
         currentMedalDays != null &&
             (confirmedMedalDays == null || currentMedalDays > confirmedMedalDays)
@@ -122,7 +123,7 @@ fun BestMedalsDialog(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 val currentMaxMedal =
-                    if (bestMedal > numberOfDays) bestMedal else numberOfDays
+                    if (bestMedal > medalDays) bestMedal else medalDays
                 if (currentMaxMedal == 0) {
                     Text(
                         text = "No medal achieved yet.",
@@ -151,9 +152,9 @@ fun BestMedalsDialog(
                     }
                     Spacer(modifier = Modifier.height(16.dp))
                     val currentMedal =
-                        sortedMedals.lastOrNull { numberOfDays >= it.first }?.second
+                        sortedMedals.lastOrNull { medalDays >= it.first }?.second
                     val nextMedal =
-                        sortedMedals.firstOrNull { numberOfDays < it.first }?.second
+                        sortedMedals.firstOrNull { medalDays < it.first }?.second
                     CurrentAndNextMessage(currentMedal, nextMedal)
                 }
 
