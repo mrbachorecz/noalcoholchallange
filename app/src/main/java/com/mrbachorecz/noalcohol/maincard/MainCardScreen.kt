@@ -2,7 +2,13 @@ package com.mrbachorecz.noalcohol.maincard
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import com.mrbachorecz.noalcohol.medals.MedalInfo
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -242,30 +248,16 @@ fun MainCardScreen(
                                 elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
                                 border = if (actionNeeded) BorderStroke(2.dp, redColor) else null
                             ) {
-                                Column(
-                                    modifier = Modifier
-                                        .padding(16.dp)
-                                        .fillMaxWidth(),
-                                    horizontalAlignment = Alignment.CenterHorizontally
-                                ) {
-                                    Text(
-                                        "Best Medal Ever",
-                                        style = MaterialTheme.typography.titleMedium
-                                    )
-                                    val currentOrMaxMedal =
-                                        if (maxMedal > medalDays) maxMedal else medalDays
-                                    val currentOrMaxMedalInfo =
-                                        sortedMedals.lastOrNull { currentOrMaxMedal >= it.first }?.second
-                                    if (currentOrMaxMedalInfo != null) {
-                                        MedalIcon(currentOrMaxMedalInfo)
-                                        Text(
-                                            currentOrMaxMedalInfo.message,
-                                            style = MaterialTheme.typography.bodySmall
-                                        )
-                                    } else {
-                                        Text("Welcome at Start")
-                                    }
-                                }
+                                val currentOrMaxMedal =
+                                    if (maxMedal > medalDays) maxMedal else medalDays
+                                val bestMedal =
+                                    sortedMedals.lastOrNull { currentOrMaxMedal >= it.first }?.second
+                                val currentMedal =
+                                    sortedMedals.lastOrNull { medalDays >= it.first }?.second
+                                MedalPagerContent(
+                                    currentMedal = currentMedal,
+                                    bestMedal = bestMedal
+                                )
                             }
                             if (actionNeeded) {
                                 Canvas(
@@ -295,6 +287,68 @@ fun MainCardScreen(
                             )
                         }
                     }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Shows the current medal by default; swiping reveals the best medal ever.
+ * Without a current medal only the best medal page is shown (no dots).
+ */
+@Composable
+private fun MedalPagerContent(currentMedal: MedalInfo?, bestMedal: MedalInfo?) {
+    val pages = buildList {
+        if (currentMedal != null) add("Current Medal" to currentMedal)
+        add("Best Medal Ever" to bestMedal)
+    }
+    val pagerState = rememberPagerState(pageCount = { pages.size })
+
+    Column(
+        modifier = Modifier
+            .padding(vertical = 16.dp)
+            .fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        HorizontalPager(
+            state = pagerState,
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.Top
+        ) { page ->
+            val (title, medal) = pages[page]
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(title, style = MaterialTheme.typography.titleMedium)
+                if (medal != null) {
+                    MedalIcon(medal)
+                    Text(medal.message, style = MaterialTheme.typography.bodySmall)
+                } else {
+                    Text("Welcome at Start")
+                }
+            }
+        }
+        if (pages.size > 1) {
+            Row(
+                modifier = Modifier.padding(top = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                repeat(pages.size) { index ->
+                    val active = pagerState.currentPage == index
+                    Box(
+                        modifier = Modifier
+                            .size(6.dp)
+                            .clip(CircleShape)
+                            .background(
+                                MaterialTheme.colorScheme.onSurface.copy(
+                                    alpha = if (active) 0.8f else 0.25f
+                                )
+                            )
+                    )
                 }
             }
         }
