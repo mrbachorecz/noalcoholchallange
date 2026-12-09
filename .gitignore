@@ -23,3 +23,18 @@ local.properties
 .externalNativeBuild/
 .cxx/
 *.hprof
+
+# Signing secrets (never commit)
+*.jks
+*.keystore
+*.env
+signing.env
+keystore-*.pem
+
+# Local release output
+/dist/
+*.pem
+*base64*
+
+# Local dev/release scripts (machine-specific, kept out of version control)
+/scripts/
