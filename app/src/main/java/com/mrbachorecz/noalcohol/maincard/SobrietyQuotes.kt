@@ -43,10 +43,16 @@ val SOBRIETY_QUOTES: Map<Int, List<String>> = mapOf(
         "You've proven this is a lifestyle, not just a challenge.",
         "The 1000-days Diamond is on the horizon. Keep leading by example."
     ),
-    // 1000 days+: Legacy
+    // 1000 - 1095 days: Legacy
     1000 to listOf(
         "Diamond status achieved. You are a master of your own destiny.",
         "The best version of you is here to stay.",
+        "Three years of freedom is within reach. The Ruby is waiting."
+    ),
+    // 3 years+: Ruby
+    1095 to listOf(
+        "Three years sober. Ruby status: rare, hard-earned, unbreakable.",
+        "You did not just quit something - you built someone.",
         "Helping others is the best way to keep what you have."
     )
 )

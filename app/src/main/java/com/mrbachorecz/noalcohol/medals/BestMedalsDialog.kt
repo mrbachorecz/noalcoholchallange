@@ -1,5 +1,7 @@
 package com.mrbachorecz.noalcohol.medals
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,6 +25,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -35,6 +38,7 @@ fun BestMedalsDialog(
     numberOfDays: Int,
     bestMedal: Int,
     onConfirm: () -> Unit,
+    onMedalClick: () -> Unit,
     onDismiss: () -> Unit
 ) {
     val sortedMedals = remember { MEDALS.toList().sortedBy { (days, _) -> days } }
@@ -138,7 +142,15 @@ fun BestMedalsDialog(
                     val currentBestMedal =
                         sortedMedals.lastOrNull { currentMaxMedal >= it.first }?.second
                     if (currentBestMedal != null) {
-                        MedalIcon(currentBestMedal, iconSize = 150.dp)
+                        // Tapping the medal takes you to the full Medals screen.
+                        Box(
+                            modifier = Modifier.clickable(
+                                role = Role.Button,
+                                onClickLabel = "Open medals"
+                            ) { onMedalClick() }
+                        ) {
+                            MedalIcon(currentBestMedal, iconSize = 150.dp)
+                        }
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
                             text = currentBestMedal.message,

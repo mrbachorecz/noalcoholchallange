@@ -32,6 +32,7 @@ val Silver = Color(0xFFC0C0C0)
 val Bronze = Color(0xFFCD7F32)
 val Platinum = Color(0xFFE5E4E2)
 val Diamond = Color(0xFFB9F2FF)
+val Ruby = Color(0xFFE0115F)
 
 val MEDALS: Map<Int, MedalInfo> = mapOf(
     1 to MedalInfo(Color.White, "1 day", "white"),
@@ -40,6 +41,7 @@ val MEDALS: Map<Int, MedalInfo> = mapOf(
     100 to MedalInfo(Gold, "100 days", "gold"),
     365 to MedalInfo(Platinum, "1 year", "platinum"),
     1000 to MedalInfo(Diamond, "1000 days", "diamond"),
+    1095 to MedalInfo(Ruby, "3 years", "ruby"),
 )
 
 /** Calendar day count only counts toward a new medal after 17:00 local time. */

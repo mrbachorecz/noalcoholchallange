@@ -152,6 +152,10 @@ fun MainCardScreen(
             numberOfDays = numberOfDays,
             bestMedal = maxMedal,
             onConfirm = onConfirmBestMedal,
+            onMedalClick = {
+                showBestMedalsDialog = false
+                onMedalsClick()
+            },
             onDismiss = { showBestMedalsDialog = false }
         )
     }
