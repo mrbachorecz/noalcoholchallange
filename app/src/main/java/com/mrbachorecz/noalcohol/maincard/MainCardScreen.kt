@@ -49,6 +49,7 @@ import com.mrbachorecz.noalcohol.medals.MEDALS
 import com.mrbachorecz.noalcohol.medals.MedalIcon
 import com.mrbachorecz.noalcohol.medals.daysEligibleForMedal
 import getQuoteForDay
+import java.time.LocalDate
 import java.util.Calendar
 import kotlin.math.roundToInt
 
@@ -100,6 +101,7 @@ fun MainCardScreen(
 
     val isChristmas = month == Calendar.DECEMBER && (day == 24 || day == 25 || day == 26)
     val isNewYear = month == Calendar.JANUARY && day == 1
+    val santaSeason = remember { isSantaSeason(LocalDate.now()) }
 
     val randomGreeting = remember {
         if (isNewYear) {
@@ -202,12 +204,17 @@ fun MainCardScreen(
                     modifier = Modifier.fillMaxSize()
                 ) {
                     Row(modifier = Modifier.padding(top = 24.dp)) {
-                        ElevatedCardWithContent(
-                            text = "$numberOfDays",
-                            unit = if (numberOfDays == 1) "DAY" else "DAYS",
-                            circleSize = circleSize,
-                            onLongPress = requestReset
-                        )
+                        Box(contentAlignment = Alignment.Center) {
+                            ElevatedCardWithContent(
+                                text = "$numberOfDays",
+                                unit = if (numberOfDays == 1) "DAY" else "DAYS",
+                                circleSize = circleSize,
+                                onLongPress = requestReset
+                            )
+                            if (santaSeason) {
+                                SantaSleighEffect(circleSize = circleSize)
+                            }
+                        }
                     }
                     Row(modifier = Modifier.padding(top = 32.dp)) {
                         Text(
